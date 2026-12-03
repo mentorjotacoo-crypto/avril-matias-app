@@ -1,0 +1,16 @@
+{
+  "name": "Avril y Matías descubren el mundo",
+  "short_name": "Avril y Matías",
+  "description": "Los capítulos de «Avril y Matías descubren el mundo» para escuchar en familia.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#1f8a5b",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

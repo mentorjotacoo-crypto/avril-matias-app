@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f8a5b">
+<meta name="description" content="Los capítulos de «Avril y Matías descubren el mundo» para escuchar en familia.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Avril y Matías">
+<title>Avril y Matías descubren el mundo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, warm: a family's own podcast app for the daily listening ritual
+   IDEA a music-streaming show page: big cover, episode rows, a now-playing bar docked at the bottom
+   PICTURE the show cover (Tilo over the Andes) large in a header washed with its green
+   COLOUR near-black #121212 ground, cards #1e1e1e, header wash emerald #1f8a5b, accent sun #ffc845, ink white / grey #b3b3b3
+   TYPE Figtree 900 display + Figtree text
+   LAYOUT laptop: cover left, title right, rows below, player bar fixed; phone: cover centred, rows full width, compact bar */
+:root{color-scheme:dark;--bg:#121212;--row:#1e1e1e;--hover:#2a2a2a;--ink:#fff;--mute:#b3b3b3;--dim:#7c7c7c;--acc:#ffc845;--accDark:#2a1f00;--wash:#1f8a5b}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg)}
+body{color:var(--ink);font:15px/1.45 Figtree,system-ui,sans-serif;margin:0;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.gut{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+.hero{background:linear-gradient(180deg,var(--wash) 0%,#145c3d 45%,var(--bg) 100%);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(24px,5vw,56px));padding-bottom:28px}
+.head{display:grid;grid-template-columns:clamp(180px,22vw,232px) minmax(0,1fr);gap:clamp(18px,3vw,28px);align-items:end}
+.cover{aspect-ratio:1;border-radius:8px;overflow:hidden;position:relative;box-shadow:0 8px 40px rgba(0,0,0,.5)}
+.cover svg{position:absolute;inset:0;width:100%;height:100%}
+.kind{font-size:14px;font-weight:600}
+h1{font-weight:900;font-size:clamp(34px,6.2vw,72px);line-height:1;letter-spacing:-.035em;margin:.12em 0 .22em}
+.meta{color:#e8f2ec;font-size:14px}
+.meta b{color:#fff}
+.actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-block:20px 8px}
+.bigplay{width:56px;height:56px;border-radius:50%;background:var(--acc);color:var(--accDark);display:grid;place-items:center;flex:none;transition:transform .12s}
+.bigplay:hover{transform:scale(1.05)}
+.bigplay svg{width:24px;height:24px}
+.nextup{color:var(--mute);font-size:14px;line-height:1.3;flex:1 1 180px}
+.nextup b{color:var(--ink);display:block;font-size:15px}
+.search{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--row);border-radius:999px;padding:0 14px;height:40px;width:min(100%,280px)}
+.search svg{width:16px;height:16px;color:var(--mute);flex:none}
+.search input{flex:1;background:none;border:0;color:var(--ink);font:inherit;font-size:16px;outline:none}
+.search input::placeholder{color:var(--dim)}
+.sec{font-size:22px;font-weight:800;letter-spacing:-.01em;margin:20px 0 6px}
+.ep{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 10px;border-radius:8px;border-top:1px solid #262626}
+.ep:hover{background:var(--hover)}
+.ep:first-child{border-top:0}
+.ep.on .t{color:var(--acc)}
+.thumb{aspect-ratio:1;border-radius:6px;overflow:hidden;position:relative}
+.thumb svg{position:absolute;inset:0;width:100%;height:100%}
+.t{font-weight:700;font-size:17px;line-height:1.2}
+.d{color:var(--mute);margin:4px 0 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sm{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px;flex-wrap:wrap}
+.prog{width:72px;height:4px;border-radius:2px;background:#4d4d4d;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--acc)}
+.ok{color:var(--acc);font-weight:700}
+.rp{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#000;display:grid;place-items:center;flex:none}
+.rp svg{width:18px;height:18px}
+.ep.on .rp{background:var(--acc)}
+.soon{opacity:.55}
+.soon .rp{background:#3a3a3a;color:var(--mute)}
+.empty{color:var(--mute);padding:24px 10px}
+.foot{color:var(--dim);font-size:13px;padding-block:24px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#000;border-top:1px solid #222;padding-bottom:env(safe-area-inset-bottom,0px)}
+.barin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:16px;height:84px}
+.np{display:flex;align-items:center;gap:12px}
+.np .thumb{width:56px;flex:none;border-radius:4px}
+.np .t{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np .s{color:var(--mute);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mid{display:flex;flex-direction:column;align-items:center;gap:6px}
+.btns{display:flex;align-items:center;gap:22px}
+.ic{color:var(--mute);display:grid;place-items:center;width:36px;height:36px}
+.ic:hover{color:var(--ink)}
+.ic svg{width:22px;height:22px}
+.pp{width:40px;height:40px;border-radius:50%;background:var(--ink);color:#000;display:grid;place-items:center}
+.pp svg{width:18px;height:18px}
+.time{display:flex;align-items:center;gap:8px;width:100%;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.time input{flex:1;accent-color:var(--acc);height:16px}
+.right{display:flex;justify-content:flex-end;color:var(--mute);font-size:13px}
+.thin{display:none}
+.np{cursor:pointer}
+.full{position:fixed;inset:0;z-index:10;background:linear-gradient(180deg,var(--fc,#1f8a5b) 0%,#0f0f0f 78%);overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 10px) max(5vw,20px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 24px) max(5vw,20px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;align-items:center}
+.full.anim{animation:up .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.full.anim{animation:none}}
+.fhead{width:100%;max-width:560px;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;text-align:center;font-size:13px;font-weight:600;color:#e8f2ec}
+.fhead small{display:block;font-weight:400;color:#cfe5d8;font-size:12px}
+.close{width:44px;height:44px;display:grid;place-items:center;color:#fff}
+.close svg{width:28px;height:28px}
+.fart{width:min(100%,46vh,500px);aspect-ratio:1;border-radius:10px;overflow:hidden;position:relative;margin:clamp(16px,4vh,40px) 0 clamp(18px,3vh,30px);box-shadow:0 18px 60px rgba(0,0,0,.55);flex:none}
+.fart svg{position:absolute;inset:0;width:100%;height:100%}
+.fbody{width:100%;max-width:560px}
+.fbody h2{font-weight:800;font-size:clamp(24px,3.2vw,32px);line-height:1.1;letter-spacing:-.02em;margin:0}
+.fbody .s{color:var(--mute);margin:4px 0 0}
+.fbody .time{margin-top:20px}
+.fbody .time input{height:20px}
+.fbtns{display:flex;justify-content:space-between;align-items:center;margin:12px auto 0;max-width:360px}
+.fbtns .ic{width:52px;height:52px;color:#fff}
+.fbtns .ic svg{width:30px;height:30px}
+.fbtns .pp{width:72px;height:72px}
+.fbtns .pp svg{width:28px;height:28px}
+.fdesc{color:#d6d6d6;margin:24px 0 0;background:rgba(255,255,255,.07);border-radius:10px;padding:14px 16px}
+.fdesc b{display:block;color:#fff;margin-bottom:4px}
+body.locked{overflow:hidden}
+.full[hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){.playing .wing{animation:flap .09s ease-in-out infinite alternate}}
+.wing{transform-box:fill-box;transform-origin:20% 100%}
+@keyframes flap{to{transform:scaleY(.55)}}
+@media(max-width:700px){
+  .head{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+  .cover{width:min(62vw,240px)}
+  .search{margin-left:0;width:100%;order:3}
+  .ep{grid-template-columns:64px minmax(0,1fr) auto;gap:12px;padding:12px 4px}
+  .t{font-size:16px}
+  .barin{grid-template-columns:minmax(0,1fr) auto;height:66px;gap:10px}
+  .mid .time,.right,.btns .ic.opt{display:none}
+  .mid{flex-direction:row}
+  .btns{gap:4px}
+  .np .thumb{width:46px}
+  .thin{display:block;position:absolute;left:8px;right:8px;top:-2px;height:2px;background:#4d4d4d;border-radius:2px;overflow:hidden}
+  .thin i{display:block;height:100%;background:var(--acc)}
+}
+.secrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.off{background:none;border:1px solid #4d4d4d;color:var(--mute);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.off:hover{border-color:var(--ink);color:var(--ink)}
+.off.saved{border-color:var(--acc);color:var(--acc)}
+.dlall{background:none;border:1px solid #4d4d4d;color:var(--ink);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700}
+.dlall:hover{border-color:var(--ink)}
+.dlall:disabled{opacity:.6;cursor:default}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="hero gut">
+  <div class="wrap head">
+    <div class="cover" id="cover"></div>
+    <div>
+      <div class="kind">Pódcast familiar</div>
+      <h1>Avril y Matías descubren el mundo</h1>
+      <div class="meta" id="meta"></div>
+    </div>
+  </div>
+</header>
+
+<main class="gut">
+  <div class="wrap">
+    <div class="actions">
+      <button class="bigplay" id="bigplay" aria-label="Reproducir el capítulo de hoy"></button>
+      <div class="nextup" id="nextup"></div>
+      <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.5 15.5 21 21"/></svg><input type="search" id="q" placeholder="Buscar capítulos" aria-label="Buscar capítulos"></label>
+    </div>
+    <div class="secrow"><h2 class="sec">Temporada 1 · Colombia</h2><button class="dlall" id="dlall" hidden>⬇ Guardar todos para escuchar sin internet</button></div>
+    <div id="list"></div>
+    <h2 class="sec">Próximamente</h2>
+    <div id="soon"></div>
+    <p class="foot" id="foot"></p>
+  </div>
+</main>
+
+<div class="bar" id="bar">
+  <div class="thin"><i id="thinp" style="width:0"></i></div>
+  <div class="barin gut">
+    <div class="np" title="Abrir lo que está sonando"><div class="thumb" id="npArt"></div><div><div class="t" id="npT"></div><div class="s">Avril y Matías descubren el mundo</div></div></div>
+    <div class="mid">
+      <div class="btns">
+        <button class="ic opt" id="back" aria-label="Retroceder 15 segundos"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/><text x="12" y="15.5" font-size="7.5" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none">15</text></svg></button>
+        <button class="pp" id="pp" aria-label="Reproducir"></button>
+        <button class="ic opt" id="fwd" aria-label="Adelantar 15 segundos"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M20 12a8 8 0 1 1-2.4-5.7M20 4v4.5h-4.5"/><text x="12" y="15.5" font-size="7.5" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none">15</text></svg></button>
+        <button class="ic opt" id="next" aria-label="Siguiente capítulo"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 5.5v13l9-6.5zM16 5h2.5v14H16z"/></svg></button>
+      </div>
+      <div class="time"><span id="cur">0:00</span><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Avance del capítulo"><span id="tot">0:00</span></div>
+    </div>
+    <div class="right" id="right"></div>
+  </div>
+</div>
+<div class="full" id="full" role="dialog" aria-modal="true" aria-label="Reproduciendo ahora" hidden>
+  <div class="fhead">
+    <button class="close" id="fclose" aria-label="Cerrar y volver a la lista"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M5 9l7 7 7-7"/></svg></button>
+    <div>Reproduciendo<small>Temporada 1 · Colombia</small></div>
+    <span></span>
+  </div>
+  <div class="fart" id="fart"></div>
+  <div class="fbody">
+    <h2 id="fT"></h2>
+    <p class="s" id="fS"></p>
+    <div class="time"><span id="fcur">0:00</span><input type="range" id="fseek" min="0" max="1000" value="0" aria-label="Avance del capítulo"><span id="ftot">0:00</span></div>
+    <div class="fbtns">
+      <button class="ic" id="fback" aria-label="Retroceder 15 segundos"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/><text x="12" y="15.5" font-size="7.5" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none">15</text></svg></button>
+      <button class="pp" id="fpp" aria-label="Reproducir"></button>
+      <button class="ic" id="ffwd" aria-label="Adelantar 15 segundos"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M20 12a8 8 0 1 1-2.4-5.7M20 4v4.5h-4.5"/><text x="12" y="15.5" font-size="7.5" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none">15</text></svg></button>
+      <button class="ic" id="fnext" aria-label="Siguiente capítulo"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 5.5v13l9-6.5zM16 5h2.5v14H16z"/></svg></button>
+    </div>
+    <p class="fdesc"><b>De qué trata</b><span id="fD"></span></p>
+  </div>
+</div>
+<audio id="audio" preload="metadata"></audio>
+
+<script>
+{
+// Para agregar un capítulo: subir audio/NNN.mp3, añadir una línea aquí y quitarlo de SOON.
+// Escenas disponibles: colibri, gota, paramo, ballena (o reutilizar una).
+const EPISODES = [
+  {n:"001", title:"El colibrí que conocía Colombia", secs:375, scene:"colibri", src:"audio/001.mp3",
+   desc:"Tilo, un colibrí que habla, lleva a Avril y Matías a volar sobre los Andes, la Amazonía y las dos costas de Colombia.",
+   keys:"tilo andes amazonia amazonas mar caribe pacifico diversidad montañas"},
+  {n:"002", title:"El viaje de una gota", secs:372, scene:"gota", src:"audio/002.mp3",
+   desc:"Siguen una gota de lluvia: de una nube al páramo, por el río Otún y el Magdalena hasta el mar… y de vuelta al cielo.",
+   keys:"lluvia agua nube rio otun cauca magdalena mar ciclo del agua pereira"},
+  {n:"003", title:"Las montañas que guardan agua", secs:359, scene:"paramo", src:"audio/003.mp3",
+   desc:"En el páramo de Sumapaz conocen los frailejones que se beben la neblina, el musgo esponja y un oso de anteojos.",
+   keys:"paramo sumapaz frailejones musgo oso de anteojos andino agua cuidar"},
+  {n:"004", title:"Las ballenas del Pacífico", secs:367, scene:"ballena", src:"audio/004.mp3",
+   desc:"En el Chocó ven a una mamá ballena jorobada con su cría, escuchan su canto bajo el agua y un salto increíble.",
+   keys:"ballenas jorobadas pacifico choco nuqui mar canto cria"},
+];
+const COLORS = {colibri: "#1f8a5b", gota: "#3a6f9a", paramo: "#5c7d68", ballena: "#1b6f8f"};
+const SOON = [["005", "¿Cómo vuela Tilo?"], ["006", "La marimba del Pacífico"], ["007", "La balsa de oro"]];
+
+const $ = id => document.getElementById(id);
+const audio = $("audio");
+const store = {
+  get(k, d){ try { const v = localStorage.getItem("ayM:" + k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem("ayM:" + k, JSON.stringify(v)); } catch(e){} }
+};
+let done = store.get("done", {}), pos = store.get("pos", {}), cur = null;
+
+const I = {
+  play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.2v13.6L19 12z"/></svg>',
+  pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
+};
+
+function bird(x, y, s){
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+    <path class="wing" d="M-4 -6 C -30 -44 6 -52 10 -10 Z" fill="#3cc9c0"/>
+    <ellipse cx="0" cy="0" rx="22" ry="11" fill="#1f8a5b" transform="rotate(-18)"/>
+    <path d="M-18 6 L-40 22 L-30 4 Z" fill="#14674a"/>
+    <circle cx="20" cy="-10" r="9" fill="#2aa66d"/>
+    <path d="M28 -11 L62 -16 L28 -8 Z" fill="#fff8e7"/>
+    <circle cx="22" cy="-12" r="2" fill="#0c3b2e"/>
+    <path d="M10 -2 C 16 6 6 10 2 4 Z" fill="#ff6f61"/></g>`;
+}
+let uid = 0;
+function scene(kind, square){
+  const id = "g" + (uid++);
+  const sky = {colibri:["#7fd6c9","#ffe9a8"], gota:["#9fb7c9","#dfe9ee"], paramo:["#b9c9c4","#eef3ef"], ballena:["#5cc2d6","#c9f0f2"], show:["#ffd36b","#ff9f6e"]}[kind];
+  let g = `<svg viewBox="${square ? "75 0 250 250" : "0 0 400 250"}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs>
+    <rect width="400" height="250" fill="url(#${id})"/>`;
+  if (kind === "colibri" || kind === "show") g += `<circle cx="${kind === "show" ? 255 : 290}" cy="62" r="30" fill="${kind === "show" ? "#fff3c4" : "#ffc845"}"/>
+    <path d="M0 170 L70 90 L130 150 L200 70 L280 150 L340 100 L400 150 V250 H0Z" fill="#2a8a64"/>
+    <path d="M0 200 Q100 160 200 195 T400 185 V250 H0Z" fill="#1f6e4f"/>
+    <path d="M0 225 Q120 205 240 228 T400 222 V250 H0Z" fill="#14533c"/>
+    <g fill="#ff6f61"><circle cx="110" cy="214" r="9"/><circle cx="134" cy="224" r="7"/><circle cx="290" cy="216" r="8"/></g>` + bird(190, 125, 1.4);
+  if (kind === "gota") g += `<g fill="#fff"><ellipse cx="150" cy="60" rx="70" ry="28"/><ellipse cx="200" cy="48" rx="48" ry="30"/><ellipse cx="300" cy="70" rx="60" ry="22"/></g>
+    <g fill="#3a8fd6">${[120,160,200,260,300].map((x,i)=>`<path d="M${x} ${100+i%2*24} q6 12 0 18 q-6 -6 0 -18z"/>`).join("")}</g>
+    <path d="M0 180 L90 120 L160 170 L240 130 L400 175 V250 H0Z" fill="#3f8f6a"/>
+    <path d="M140 250 C 180 215 150 200 210 190 S 300 175 400 185 V200 C 320 196 270 205 240 215 S 200 235 190 250Z" fill="#3a8fd6"/>` + bird(110, 165, .8);
+  if (kind === "paramo") g += `<path d="M0 140 L110 60 L200 120 L300 50 L400 120 V250 H0Z" fill="#8aa89c"/>
+    <rect y="120" width="400" height="40" fill="#eef3ef" opacity=".55"/>
+    <path d="M0 175 Q100 150 200 170 T400 160 V250 H0Z" fill="#5f8a55"/>
+    ${[[95,190,1],[140,208,.8],[265,195,1.1],[310,212,.85]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-5" y="-6" width="10" height="46" fill="#6b5a3e"/><g fill="#c9d6a3">${[-60,-30,0,30,60].map(a=>`<ellipse cx="0" cy="-22" rx="7" ry="22" transform="rotate(${a} 0 -6)"/>`).join("")}</g><circle cx="0" cy="-34" r="5" fill="#ffc845"/></g>`).join("")}
+    <g transform="translate(200 210)"><ellipse rx="34" ry="20" fill="#2b2420"/><circle cx="30" cy="-14" r="14" fill="#2b2420"/><circle cx="34" cy="-16" r="6" fill="#e8d7b0"/><circle cx="22" cy="-26" r="5" fill="#2b2420"/></g>` + bird(280, 80, .8);
+  if (kind === "ballena") g += `<rect y="120" width="400" height="130" fill="#1b7fa3"/>
+    <path d="M0 120 Q50 110 100 120 T200 120 T300 120 T400 120 V135 H0Z" fill="#2a98bd"/>
+    <path d="M130 190 C 170 150 280 150 300 190 C 280 215 170 222 130 190Z" fill="#20384a"/>
+    <path d="M300 190 L342 160 L332 194 L346 222 Z" fill="#20384a"/>
+    <path d="M160 196 C 180 210 210 214 240 210" stroke="#cfe5d8" stroke-width="3" fill="none"/>
+    <path d="M90 216 C 108 200 150 200 158 216 C 148 228 108 230 90 216Z" fill="#2c4c62"/>
+    <path d="M230 150 q-8 -26 -20 -30 q14 4 20 22 q6 -18 20 -22 q-12 4 -20 30z" fill="#fff" opacity=".8"/>` + bird(130, 70, .9);
+  return g + `</svg>`;
+}
+const fmt = t => { if (!isFinite(t)) return "0:00"; t = Math.floor(t); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
+const mins = s => Math.round(s / 60) + " min";
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+const playing = () => !audio.paused;
+
+function renderList(){
+  const q = norm($("q").value.trim());
+  const items = EPISODES.filter(e => !q || norm(e.n + " " + e.title + " " + e.desc + " " + e.keys).includes(q));
+  $("list").innerHTML = items.length ? items.map(e => {
+    const on = cur && cur.n === e.n, p = pos[e.n] ? Math.min(100, pos[e.n] / e.secs * 100) : 0;
+    const status = done[e.n] ? '<span class="ok">✓ Escuchado</span>' : p > 2 ? `<span class="prog"><i style="width:${p.toFixed(0)}%"></i></span><span>Quedan ${mins(e.secs - pos[e.n])}</span>` : `<span>${mins(e.secs)}</span>`;
+    return `<div class="ep ${on ? "on" : ""}" data-n="${e.n}">
+      <div class="thumb">${scene(e.scene, true)}</div>
+      <div><div class="t"></div><div class="d"></div><div class="sm"><span>Cap. ${e.n}</span>${status}${OFFLINE ? `<button class="off ${saved[e.n] ? "saved" : ""}" data-off="${e.n}">${busy[e.n] ? "Guardando…" : saved[e.n] ? "✓ Sin conexión" : "⬇ Guardar"}</button>` : ""}</div></div>
+      <button class="rp" data-n="${e.n}" aria-label="${on && playing() ? "Pausar" : "Reproducir"} capítulo ${e.n}">${on && playing() ? I.pause : I.play}</button>
+    </div>`;
+  }).join("") : `<div class="empty">No encontramos capítulos con esa palabra.</div>`;
+  $("list").querySelectorAll(".ep").forEach(el => {
+    const e = EPISODES.find(x => x.n === el.dataset.n);
+    el.querySelector(".t").textContent = e.title;
+    el.querySelector(".d").textContent = e.desc;
+  });
+  const today = EPISODES.find(e => !done[e.n]) || cur;
+  $("nextup").innerHTML = `Para escuchar hoy<b></b>`;
+  $("nextup").querySelector("b").textContent = "Cap. " + today.n + " · " + today.title;
+}
+
+function select(e, autoplay){
+  if (cur && cur.n !== e.n && audio.currentTime > 5) { pos[cur.n] = audio.currentTime; store.set("pos", pos); }
+  cur = e;
+  audio.src = e.src;
+  $("npArt").innerHTML = scene(e.scene, true);
+  $("npT").textContent = e.title;
+  $("tot").textContent = fmt(e.secs);
+  $("right").textContent = "Capítulo " + e.n;
+  $("seek").value = 0; $("cur").textContent = "0:00"; $("thinp").style.width = "0";
+  $("fart").innerHTML = scene(e.scene, true);
+  $("fT").textContent = e.title;
+  $("fS").textContent = "Capítulo " + e.n + " · Avril y Matías descubren el mundo";
+  $("fD").textContent = e.desc;
+  $("ftot").textContent = fmt(e.secs); $("fseek").value = 0; $("fcur").textContent = "0:00";
+  $("full").style.setProperty("--fc", COLORS[e.scene] || "#1f8a5b");
+  try { history.replaceState(null, "", "#ep-" + e.n); } catch(err) {}
+  if ("mediaSession" in navigator) { try { navigator.mediaSession.metadata = new MediaMetadata({title: e.title, artist: "Avril y Matías descubren el mundo", album: "Temporada 1: Colombia"}); } catch(err) {} }
+  if (autoplay) audio.play().catch(() => {});
+  sync();
+}
+function toggle(){ if (!cur) return; audio.paused ? audio.play().catch(() => {}) : audio.pause(); }
+function sync(){
+  const p = playing();
+  $("pp").innerHTML = p ? I.pause : I.play; $("pp").setAttribute("aria-label", p ? "Pausar" : "Reproducir");
+  $("fpp").innerHTML = p ? I.pause : I.play; $("fpp").setAttribute("aria-label", p ? "Pausar" : "Reproducir");
+  const today = EPISODES.find(e => !done[e.n]) || cur;
+  const showPause = p && cur === today;
+  $("bigplay").innerHTML = showPause ? I.pause : I.play;
+  document.body.classList.toggle("playing", p);
+  renderList();
+}
+
+$("bigplay").addEventListener("click", () => { const today = EPISODES.find(e => !done[e.n]) || cur; if (cur === today) toggle(); else select(today, true); });
+$("pp").addEventListener("click", toggle);
+$("back").addEventListener("click", () => { audio.currentTime = Math.max(0, audio.currentTime - 15); });
+$("fwd").addEventListener("click", () => { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 15); });
+$("next").addEventListener("click", () => { const i = EPISODES.indexOf(cur); select(EPISODES[(i + 1) % EPISODES.length], true); });
+$("seek").addEventListener("input", () => { if (audio.duration) audio.currentTime = $("seek").value / 1000 * audio.duration; });
+$("q").addEventListener("input", renderList);
+$("list").addEventListener("click", ev => {
+  const off = ev.target.closest(".off"); if (off) { toggleSaved(EPISODES.find(x => x.n === off.dataset.off)); return; }
+  const row = ev.target.closest(".ep"); if (!row) return;
+  const e = EPISODES.find(x => x.n === row.dataset.n);
+  if (cur && cur.n === e.n) toggle(); else select(e, true);
+});
+// Vista a pantalla completa de lo que está sonando
+const full = $("full");
+function openFull(){ if (!cur || !full.hidden) return; full.hidden = false; full.classList.add("anim"); document.body.classList.add("locked"); }
+function closeFull(){ if (full.hidden) return; full.hidden = true; full.classList.remove("anim"); document.body.classList.remove("locked"); }
+$("bar").addEventListener("click", ev => { if (ev.target.closest("button,input")) return; openFull(); });
+$("fclose").addEventListener("click", closeFull);
+document.addEventListener("keydown", ev => { if (ev.key === "Escape") closeFull(); });
+let y0 = null;
+full.addEventListener("touchstart", ev => { y0 = full.scrollTop <= 0 && !ev.target.closest("input") ? ev.touches[0].clientY : null; }, {passive: true});
+full.addEventListener("touchend", ev => { if (y0 !== null && ev.changedTouches[0].clientY - y0 > 90) closeFull(); y0 = null; });
+$("fpp").addEventListener("click", toggle);
+$("fback").addEventListener("click", () => $("back").click());
+$("ffwd").addEventListener("click", () => $("fwd").click());
+$("fnext").addEventListener("click", () => $("next").click());
+$("fseek").addEventListener("input", () => { if (audio.duration) audio.currentTime = $("fseek").value / 1000 * audio.duration; });
+
+audio.addEventListener("loadedmetadata", () => {
+  $("tot").textContent = fmt(audio.duration); $("ftot").textContent = fmt(audio.duration);
+  const p = pos[cur.n]; if (p && p < audio.duration - 10) audio.currentTime = p;
+});
+let lastSave = 0;
+audio.addEventListener("timeupdate", () => {
+  if (!audio.duration) return;
+  const f = audio.currentTime / audio.duration;
+  $("seek").value = f * 1000; $("thinp").style.width = (f * 100).toFixed(1) + "%";
+  $("cur").textContent = fmt(audio.currentTime);
+  $("fseek").value = f * 1000; $("fcur").textContent = fmt(audio.currentTime);
+  if (Date.now() - lastSave > 4000) { lastSave = Date.now(); pos[cur.n] = audio.currentTime; store.set("pos", pos); renderList(); }
+  if (!done[cur.n] && f > .9) { done[cur.n] = true; store.set("done", done); renderList(); }
+});
+audio.addEventListener("ended", () => { delete pos[cur.n]; store.set("pos", pos); sync(); });
+["play", "pause"].forEach(t => audio.addEventListener(t, sync));
+if ("mediaSession" in navigator) {
+  try {
+    navigator.mediaSession.setActionHandler("play", () => audio.play());
+    navigator.mediaSession.setActionHandler("pause", () => audio.pause());
+    navigator.mediaSession.setActionHandler("seekbackward", () => { audio.currentTime = Math.max(0, audio.currentTime - 15); });
+    navigator.mediaSession.setActionHandler("seekforward", () => { audio.currentTime += 15; });
+    navigator.mediaSession.setActionHandler("nexttrack", () => $("next").click());
+  } catch(err) {}
+}
+
+$("cover").innerHTML = scene("show", true);
+const total = EPISODES.reduce((a, e) => a + e.secs, 0);
+$("meta").innerHTML = `<b>Tilo, el colibrí viajero</b> · ${EPISODES.length} capítulos · ${mins(total)}`;
+$("soon").innerHTML = SOON.map(([n]) => `<div class="ep soon"><div class="thumb" style="background:#2a2a2a"></div><div><div class="t"></div><div class="sm"><span>Cap. ${n} · muy pronto</span></div></div><span class="rp">${I.clock}</span></div>`).join("");
+$("soon").querySelectorAll(".t").forEach((el, i) => el.textContent = SOON[i][1]);
+$("foot").textContent = "La app recuerda en este dispositivo qué capítulos ya escucharon y dónde se quedaron. Los capítulos guardados se pueden escuchar sin internet.";
+
+
+// Escuchar sin internet: el MP3 completo se guarda en la caché del navegador y el service worker lo sirve.
+const AUDIO_CACHE = "ayM-audio-v1";
+const OFFLINE = "caches" in window && "serviceWorker" in navigator;
+let saved = {}, busy = {};
+async function refreshSaved(){
+  if (!OFFLINE) return;
+  try { const c = await caches.open(AUDIO_CACHE); for (const e of EPISODES) saved[e.n] = !!(await c.match(new URL(e.src, location.href).href)); } catch(err) {}
+  renderList(); updDlAll();
+}
+async function saveEp(e){
+  busy[e.n] = true; renderList();
+  try {
+    const url = new URL(e.src, location.href).href;
+    const r = await fetch(url, {cache: "no-store"});
+    if (!r.ok) throw new Error(r.status);
+    await (await caches.open(AUDIO_CACHE)).put(url, r);
+    saved[e.n] = true;
+  } catch(err) { $("foot").textContent = "No se pudo guardar el capítulo " + e.n + ". Revisa la conexión e inténtalo de nuevo."; }
+  busy[e.n] = false; renderList(); updDlAll();
+}
+async function toggleSaved(e){
+  if (!e || busy[e.n]) return;
+  if (saved[e.n]) {
+    if (!confirm("¿Quitar el capítulo " + e.n + " de este dispositivo? Se podrá volver a guardar cuando quieras.")) return;
+    try { await (await caches.open(AUDIO_CACHE)).delete(new URL(e.src, location.href).href); } catch(err) {}
+    saved[e.n] = false; renderList(); updDlAll(); return;
+  }
+  saveEp(e);
+}
+function updDlAll(){
+  const b = $("dlall"); if (!OFFLINE) return;
+  const left = EPISODES.filter(e => !saved[e.n]);
+  b.hidden = false;
+  b.disabled = !left.length || Object.values(busy).some(Boolean);
+  b.textContent = left.length ? "⬇ Guardar todos para escuchar sin internet" : "✓ Todos guardados para escuchar sin internet";
+}
+$("dlall").addEventListener("click", async () => { for (const e of EPISODES.filter(x => !saved[x.n])) await saveEp(e); });
+if (OFFLINE) { navigator.serviceWorker.register("sw.js").catch(() => {}); refreshSaved(); }
+
+const fromHash = EPISODES.find(e => location.hash === "#ep-" + e.n);
+select(fromHash || EPISODES.find(e => !done[e.n]) || EPISODES[EPISODES.length - 1], false);
+window.addEventListener("hashchange", () => { const e = EPISODES.find(x => location.hash === "#ep-" + x.n); if (e && e !== cur) select(e, false); });
+}
+</script>
+</body>
+</html>
