@@ -220,9 +220,18 @@ const EPISODES = [
   {n:"004", title:"Las ballenas del Pacífico", secs:367, scene:"ballena", src:"audio/004.mp3",
    desc:"En el Chocó ven a una mamá ballena jorobada con su cría, escuchan su canto bajo el agua y un salto increíble.",
    keys:"ballenas jorobadas pacifico choco nuqui mar canto cria"},
+  {n:"005", title:"¿Cómo vuela Tilo?", secs:371, scene:"flor", src:"audio/005.mp3",
+   desc:"Tilo les muestra sus secretos de vuelo: alas que dibujan un ocho, vuelo hacia atrás, un corazón rapidísimo y su modo pausa de cada noche.",
+   keys:"colibri vuelo alas ocho volar hacia atras corazon nectar polen flor torpor dormir cuba"},
+  {n:"006", title:"La marimba del Pacífico", secs:355, scene:"marimba", src:"audio/006.mp3",
+   desc:"En Guapi, junto al río, una familia toca marimba, cununos y guasá, y las cantaoras cantan en pregunta y respuesta.",
+   keys:"marimba musica pacifico guapi cauca chonta guadua cununo bombo guasa cantaoras africa unesco ollas"},
+  {n:"007", title:"La balsa de oro", secs:368, scene:"balsa", src:"audio/007.mp3",
+   desc:"En el Museo del Oro conocen la balsa muisca, y en la laguna de Guatavita descubren la verdadera historia de El Dorado.",
+   keys:"oro balsa muisca museo del oro bogota guatavita laguna el dorado cera perdida tesoro chocolate"},
 ];
-const COLORS = {colibri: "#1f8a5b", gota: "#3a6f9a", paramo: "#5c7d68", ballena: "#1b6f8f"};
-const SOON = [["005", "¿Cómo vuela Tilo?"], ["006", "La marimba del Pacífico"], ["007", "La balsa de oro"]];
+const COLORS = {colibri: "#1f8a5b", gota: "#3a6f9a", paramo: "#5c7d68", ballena: "#1b6f8f", flor: "#b5413a", marimba: "#7a5a2a", balsa: "#9a7a16"};
+const SOON = [["008", "El país de las aves"], ["009", "De la semilla a la taza"], ["010", "La ciudad entre las nubes"]];
 
 const $ = id => document.getElementById(id);
 const audio = $("audio");
@@ -251,7 +260,7 @@ function bird(x, y, s){
 let uid = 0;
 function scene(kind, square){
   const id = "g" + (uid++);
-  const sky = {colibri:["#7fd6c9","#ffe9a8"], gota:["#9fb7c9","#dfe9ee"], paramo:["#b9c9c4","#eef3ef"], ballena:["#5cc2d6","#c9f0f2"], show:["#ffd36b","#ff9f6e"]}[kind];
+  const sky = {colibri:["#7fd6c9","#ffe9a8"], gota:["#9fb7c9","#dfe9ee"], paramo:["#b9c9c4","#eef3ef"], ballena:["#5cc2d6","#c9f0f2"], show:["#ffd36b","#ff9f6e"], flor:["#ffe3b3","#ffc2a1"], marimba:["#8fd0b8","#e9f5d0"], balsa:["#f6c77a","#ffe7b0"]}[kind];
   let g = `<svg viewBox="${square ? "75 0 250 250" : "0 0 400 250"}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs>
     <rect width="400" height="250" fill="url(#${id})"/>`;
@@ -276,6 +285,23 @@ function scene(kind, square){
     <path d="M160 196 C 180 210 210 214 240 210" stroke="#cfe5d8" stroke-width="3" fill="none"/>
     <path d="M90 216 C 108 200 150 200 158 216 C 148 228 108 230 90 216Z" fill="#2c4c62"/>
     <path d="M230 150 q-8 -26 -20 -30 q14 4 20 22 q6 -18 20 -22 q-12 4 -20 30z" fill="#fff" opacity=".8"/>` + bird(130, 70, .9);
+  if (kind === "flor") g += `<path d="M0 200 Q100 175 200 195 T400 190 V250 H0Z" fill="#2a8a64"/>
+    <path d="M150 250 C 152 200 160 170 170 140" stroke="#2a7a4f" stroke-width="6" fill="none"/>
+    <path d="M160 190 q-30 -10 -40 -30 q30 0 40 25z" fill="#3a9a5f"/>
+    <g transform="translate(176 128) rotate(-35)"><path d="M-12 0 Q-14 -50 0 -62 Q14 -50 12 0 Z" fill="#e0453a"/><path d="M-12 0 Q0 10 12 0" fill="#b8332b"/></g>
+    <g fill="#ffc845" opacity=".8">${[[210,96],[222,104],[214,112]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.5"/>`).join("")}</g>` + bird(265, 105, 1.25);
+  if (kind === "marimba") g += `<path d="M0 120 Q120 90 260 115 T400 105 V170 H0Z" fill="#2f8a5a"/>
+    <rect y="160" width="400" height="90" fill="#3d7d8f"/>
+    <path d="M0 160 Q50 154 100 160 T200 160 T300 160 T400 160 V168 H0Z" fill="#5aa0b0"/>
+    <g transform="translate(250 92)"><rect x="-6" y="40" width="5" height="36" fill="#6b4a2a"/><rect x="66" y="40" width="5" height="36" fill="#6b4a2a"/><rect x="-14" y="0" width="94" height="44" fill="#a0703f"/><path d="M-22 2 L33 -26 L88 2 Z" fill="#7a4f2a"/><rect x="25" y="14" width="18" height="30" fill="#4a3018"/></g>
+    <g transform="translate(40 196)">${Array.from({length: 9}, (_, i) => `<rect x="${i * 26}" y="${-i}" width="21" height="16" rx="3" fill="#c98a4b"/><rect x="${i * 26 + 6}" y="${15 - i}" width="9" height="${40 - i * 3}" fill="#d7c28a"/>`).join("")}</g>` + bird(110, 70, .8);
+  if (kind === "balsa") g += `<path d="M0 140 L90 80 L170 130 L260 70 L400 130 V250 H0Z" fill="#4f8a5f"/>
+    <ellipse cx="200" cy="190" rx="190" ry="48" fill="#2f6f86"/>
+    <ellipse cx="200" cy="184" rx="160" ry="34" fill="#3d86a0"/>
+    <g transform="translate(200 180)"><rect x="-58" y="0" width="116" height="10" rx="3" fill="#e5b532"/>
+      ${[-46,-30,30,46].map(x=>`<rect x="${x-4}" y="-22" width="8" height="22" rx="3" fill="#d9a520"/><circle cx="${x}" cy="-26" r="5" fill="#d9a520"/>`).join("")}
+      <rect x="-9" y="-40" width="18" height="40" rx="4" fill="#ffd54a"/><circle cx="0" cy="-46" r="8" fill="#ffd54a"/><path d="M-12 -52 L0 -68 L12 -52 Z" fill="#ffd54a"/></g>
+    <g stroke="#fff3c4" stroke-width="2" opacity=".7" fill="none"><path d="M120 214 h30"/><path d="M250 210 h40"/></g>` + bird(320, 70, .8);
   return g + `</svg>`;
 }
 const fmt = t => { if (!isFinite(t)) return "0:00"; t = Math.floor(t); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
