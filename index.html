@@ -229,9 +229,18 @@ const EPISODES = [
   {n:"007", title:"La balsa de oro", secs:368, scene:"balsa", src:"audio/007.mp3",
    desc:"En el Museo del Oro conocen la balsa muisca, y en la laguna de Guatavita descubren la verdadera historia de El Dorado.",
    keys:"oro balsa muisca museo del oro bogota guatavita laguna el dorado cera perdida tesoro chocolate"},
+  {n:"008", title:"¿Cuánto dura un día?", secs:383, scene:"dia", src:"audio/008.mp3",
+   desc:"Desde muy arriba ven girar la Tierra; con una lámpara y una naranja descubren el día y la noche, y aprenden a leer el reloj.",
+   keys:"dia noche tierra gira sol horas reloj minutos tiempo japon naranja lampara dormir"},
+  {n:"009", title:"¿Por qué tiembla la tierra?", secs:390, scene:"placas", src:"audio/009.mp3",
+   desc:"Después del terremoto de Pereira, Tilo les muestra el rompecabezas de la Tierra y les enseña qué hacer si vuelve a temblar.",
+   keys:"temblor terremoto sismo placas tierra pereira colombia agachate cubrete agarrate ascensor punto de encuentro miedo cafe"},
+  {n:"010", title:"¿Qué hace el corazón?", secs:350, scene:"corazon", src:"audio/010.mp3",
+   desc:"Después de unas carreras, viajan por dentro de Matías: el corazón, sus puertitas, el río de sangre y el pulso en la muñeca.",
+   keys:"corazon cuerpo sangre pulso oxigeno pulmones latidos correr musculo cuidar"},
 ];
-const COLORS = {colibri: "#1f8a5b", gota: "#3a6f9a", paramo: "#5c7d68", ballena: "#1b6f8f", flor: "#b5413a", marimba: "#7a5a2a", balsa: "#9a7a16"};
-const SOON = [["008", "¿Cuánto dura un día?"], ["009", "¿Por qué tiembla la tierra?"], ["010", "¿Qué hace el corazón?"]];
+const COLORS = {colibri: "#1f8a5b", gota: "#3a6f9a", paramo: "#5c7d68", ballena: "#1b6f8f", flor: "#b5413a", marimba: "#7a5a2a", balsa: "#9a7a16", dia: "#2b4a8a", placas: "#8a5a2a", corazon: "#a8323e"};
+const SOON = [["011", "¿Qué es una semana? ¿Y un mes?"], ["012", "¿De qué está hecho el arcoíris?"], ["013", "¿Dónde vivimos?"]];
 
 const $ = id => document.getElementById(id);
 const audio = $("audio");
@@ -260,7 +269,7 @@ function bird(x, y, s){
 let uid = 0;
 function scene(kind, square){
   const id = "g" + (uid++);
-  const sky = {colibri:["#7fd6c9","#ffe9a8"], gota:["#9fb7c9","#dfe9ee"], paramo:["#b9c9c4","#eef3ef"], ballena:["#5cc2d6","#c9f0f2"], show:["#ffd36b","#ff9f6e"], flor:["#ffe3b3","#ffc2a1"], marimba:["#8fd0b8","#e9f5d0"], balsa:["#f6c77a","#ffe7b0"]}[kind];
+  const sky = {colibri:["#7fd6c9","#ffe9a8"], gota:["#9fb7c9","#dfe9ee"], paramo:["#b9c9c4","#eef3ef"], ballena:["#5cc2d6","#c9f0f2"], show:["#ffd36b","#ff9f6e"], flor:["#ffe3b3","#ffc2a1"], marimba:["#8fd0b8","#e9f5d0"], balsa:["#f6c77a","#ffe7b0"], dia:["#0e1a3a","#2b3f75"], placas:["#1f3550","#3d5a80"], corazon:["#ffd9d6","#ffb3ad"]}[kind];
   let g = `<svg viewBox="${square ? "75 0 250 250" : "0 0 400 250"}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs>
     <rect width="400" height="250" fill="url(#${id})"/>`;
@@ -302,6 +311,17 @@ function scene(kind, square){
       ${[-46,-30,30,46].map(x=>`<rect x="${x-4}" y="-22" width="8" height="22" rx="3" fill="#d9a520"/><circle cx="${x}" cy="-26" r="5" fill="#d9a520"/>`).join("")}
       <rect x="-9" y="-40" width="18" height="40" rx="4" fill="#ffd54a"/><circle cx="0" cy="-46" r="8" fill="#ffd54a"/><path d="M-12 -52 L0 -68 L12 -52 Z" fill="#ffd54a"/></g>
     <g stroke="#fff3c4" stroke-width="2" opacity=".7" fill="none"><path d="M120 214 h30"/><path d="M250 210 h40"/></g>` + bird(320, 70, .8);
+  if (kind === "dia") g += `<g fill="#fff" opacity=".8">${[[40,40],[90,200],[330,50],[360,200],[60,120],[300,120]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.8"/>`).join("")}</g>
+    <circle cx="40" cy="70" r="26" fill="#ffc845"/>
+    <circle cx="210" cy="135" r="88" fill="#2f86b8"/>
+    <path d="M160 90 q30 -10 45 10 q10 25 -15 35 q-25 5 -30 -20z M220 150 q25 -5 35 15 q0 25 -25 30 q-20 -10 -10 -45z" fill="#3fa06a"/>
+    <path d="M210 47 A88 88 0 0 1 210 223 A60 88 0 0 0 210 47Z" fill="#0b1430" opacity=".72"/>` + bird(110, 190, .7);
+  if (kind === "placas") g += `<circle cx="200" cy="130" r="95" fill="#2f86b8"/>
+    <g fill="#e0b54a" stroke="#ffc845" stroke-width="3"><path d="M120 95 L175 70 L200 120 L150 150 Z"/><path d="M200 120 L260 85 L285 140 L230 165 Z"/><path d="M150 150 L200 120 L230 165 L190 205 L140 190 Z"/></g>
+    <g fill="#ffe9a8">${[[200,120],[175,70],[230,165]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5"/>`).join("")}</g>` + bird(320, 70, .8);
+  if (kind === "corazon") g += `<path d="M200 215 C 120 160 95 120 120 85 C 145 55 185 65 200 95 C 215 65 255 55 280 85 C 305 120 280 160 200 215Z" fill="#d23a48"/>
+    <path d="M150 95 C 160 80 178 80 186 92" stroke="#ffb3ad" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M40 140 H120 L135 110 L150 170 L165 140 H250 L265 120 L280 160 L295 140 H370" stroke="#fff" stroke-width="4" fill="none" stroke-linejoin="round" opacity=".85"/>` + bird(320, 60, .75);
   return g + `</svg>`;
 }
 const fmt = t => { if (!isFinite(t)) return "0:00"; t = Math.floor(t); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };

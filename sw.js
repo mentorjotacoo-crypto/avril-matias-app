@@ -1,6 +1,6 @@
 // Service worker de «Avril y Matías»: app disponible sin conexión y capítulos guardados servidos desde la caché.
 // Al cambiar index.html o agregar capítulos, sube SHELL a la siguiente versión (v2, v3…).
-const SHELL = "ayM-shell-v3";
+const SHELL = "ayM-shell-v4";
 const AUDIO = "ayM-audio-v1";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 
